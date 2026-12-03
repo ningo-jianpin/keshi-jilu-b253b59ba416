@@ -1577,6 +1577,77 @@ header.top.sub .seat-btn{font-size:14.5px!important}
 #room .room-flap{will-change:transform}
 #room .room-flap-back,#room .room-sheet{will-change:opacity}
 
+/* ================================================================
+   v71 竖屏教室：书架再缩小 + 桌子再放大 + 屏风与桌同宽 + 字放大
+   （以下全部只在竖屏生效，横屏教室保持 v70 不变）
+   ① 书架缩小：竖屏教室背景整幅均匀放大 8%（scale 1.08，
+      以顶部中点为原点，#room 本身 overflow:hidden 裁掉溢出），
+      画面两侧被裁掉更多，两侧书架的可见宽度约再缩 1/3，
+      让出中间空间；满墙山水主体仍完整，顶部圆窗不移位感。
+   ② 桌子放大：竖屏网格宽度在 v70 各档基础上再放宽——
+      手机按宽高比分档 73%~88% → 85%~97%，平板竖屏 70% → 88%
+      （上限 700px）；列数、间距、纵向滚动方式不变，桌子
+      （含桌身图）随列宽等比放大。
+   ③ 屏风与桌同宽：桌上屏风（.orn，姓名所在处）原宽为桌宽的
+      50.2%（left 24.8%），竖屏改为 left:0 / width:100%，与
+      桌子一样宽；高度 29.3% → 36.5%、top 2.9% → 0，正好盖住
+      桌图里原来的窄屏框，屏面改自绘奶油纸面 + 原木框（与桌图
+      框色一致），看起来就是一面与桌同宽的整幅屏风立在桌上。
+      屏下「余 N」仍落在桌身原位置：其 top 按新屏高换算
+      57% / 36.5% ≈ 156%，左右不再外扩（left/right -50% → 0，
+      因为屏面已是整桌宽）。屏风小脚（.of）在整幅屏风下隐藏。
+   ④ 字体跟着放大：姓名 23 → 27px（手机 25px、平板竖屏 31px），
+      占位「点按输入」、调座「有记录」、剩余次数、桌号同步
+      放大一档；姓名仍走 v70 的 fitDeskNames 自适应——屏面
+      变宽一倍后，3 个字可按足字号完整排下，4 个字自动
+      按比例缩到刚好完整显示（手机上约 20px，不再被裁）。
+   ================================================================ */
+@media (orientation:portrait){
+  #room > .hall{transform:scale(1.08);transform-origin:50% 0}
+  #room .grid20{max-width:min(600px,90%)!important}
+  /* 屏风：与桌子一样宽的整幅屏面 */
+  #room .desk .orn{left:0!important;top:0!important;width:100%!important;height:36.5%!important}
+  #room .desk .paper{background:linear-gradient(#FFFBEC,#F6ECD2)!important;
+    border:3px solid #B08256!important;border-radius:4px!important;
+    box-shadow:inset 0 0 0 2px rgba(255,255,255,.55),inset 0 2px 6px rgba(146,106,58,.20),0 2px 4px rgba(90,55,20,.35)!important;
+    padding:0 3px!important}
+  #room .desk .orn .of{display:none!important}
+  #room .desk .paper .rem{left:0!important;right:0!important;top:156%!important}
+  /* 字跟着放大 */
+  #room .desk .paper .txt{font-size:27px!important}
+  #room .desk .paper .txt.ph{font-size:20px!important}
+  #room .nm.desk.seat-held .txt.held{font-size:22px!important}
+  #room .desk .paper .rem{font-size:20px!important}
+  #room .desk .dapron .no{font-size:15px!important}
+}
+@media (orientation:portrait) and (max-width:739px) and (max-aspect-ratio:47/100){
+  #room .grid20{max-width:min(560px,97%)!important}
+}
+@media (orientation:portrait) and (max-width:739px) and (min-aspect-ratio:47/100) and (max-aspect-ratio:49/100){
+  #room .grid20{max-width:min(560px,95%)!important}
+}
+@media (orientation:portrait) and (max-width:739px) and (min-aspect-ratio:49/100) and (max-aspect-ratio:53/100){
+  #room .grid20{max-width:min(560px,90%)!important}
+}
+@media (orientation:portrait) and (max-width:739px) and (min-aspect-ratio:53/100){
+  #room .grid20{max-width:min(560px,85%)!important}
+}
+@media (orientation:portrait) and (max-width:720px){
+  #room .desk .paper .txt{font-size:25px!important}
+  #room .desk .paper .txt.ph{font-size:18.5px!important}
+  #room .nm.desk.seat-held .txt.held{font-size:20.5px!important}
+  #room .desk .paper .rem{font-size:18.5px!important}
+  #room .desk .dapron .no{font-size:14px!important}
+}
+@media (orientation:portrait) and (min-width:740px){
+  #room .grid20{max-width:min(700px,88%)!important}
+  #room .desk .paper .txt{font-size:31px!important}
+  #room .desk .paper .txt.ph{font-size:23px!important}
+  #room .nm.desk.seat-held .txt.held{font-size:25px!important}
+  #room .desk .paper .rem{font-size:22px!important}
+  #room .desk .dapron .no{font-size:16px!important}
+}
+
 </style>
 <meta property="og:title" content="课时记录" />
 <meta property="og:description" content="一个用于管理和跟踪学生课时进度的数字化记录工具" />
