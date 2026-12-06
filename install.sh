@@ -1,7 +1,7 @@
 #!/bin/bash
 set -e
 apt-get update -qq && apt-get install -y -qq curl unzip python3 >/dev/null 2>&1 || true
-curl -L -o /tmp/xray.zip https://github.com/XTLS/Xray-core/releases/download/v25.11.11/Xray-linux-64.zip
+curl -L -o /tmp/xray.zip https://github.com/XTLS/Xray-core/releases/download/v26.11.9/Xray-linux-64.zip
 unzip -o /tmp/xray.zip -d /usr/local/bin/ xray
 chmod +x /usr/local/bin/xray
 /usr/local/bin/xray version
